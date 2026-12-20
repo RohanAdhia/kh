@@ -47,3 +47,48 @@ h1 span{color:#88897e}
 button:focus-visible,a:focus-visible{outline:3px solid #a1b93b;outline-offset:4px}
 @media(max-width:600px){.app-shell{padding:0 20px}.topbar{height:68px}.top-note{display:none}.experience{margin:62px auto 55px}h1{font-size:49px}.intro{font-size:13px;margin-bottom:27px}.colour-stage{height:245px;padding:17px}.colour-details{height:68px;padding:0 8px}.hex-block strong{font-size:18px}.copy-button{padding:10px 12px}.action-row{flex-direction:column;gap:13px}.discover-button{width:100%;justify-content:center;padding:15px}.footer{min-height:65px;justify-content:center;text-align:center}.footer-right{display:none}.how{padding:50px 24px;display:block}.how h2{font-size:35px}.how-content{margin-top:25px}.how-intro{font-size:13px;margin:0 0 20px}.how-facts{grid-template-columns:1fr;gap:10px}.fact-card{min-height:0;padding:16px}.fact-card h3{font-size:18px;margin:12px 0 8px}.fact-card p{font-size:12px}.how-footnote{margin-top:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Crisp copy icon: drawn with CSS so it renders consistently across devices. */
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+}
+.copy-icon {
+  position: relative;
+  display: inline-block;
+  width: 15px;
+  height: 16px;
+  flex: 0 0 15px;
+}
+.copy-icon::before,
+.copy-icon::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  background: transparent;
+}
+.copy-icon::before { left: 1px; top: 1px; }
+.copy-icon::after { left: 5px; top: 5px; background: #fff; }
+.copy-button:hover .copy-icon::after { background: var(--ink); }
+.copy-button.copied .copy-icon::before,
+.copy-button.copied .copy-icon::after {
+  content: none;
+}
+.copy-button.copied .copy-icon::after {
+  content: "✓";
+  display: block;
+  border: 0;
+  width: auto;
+  height: auto;
+  left: 1px;
+  top: -2px;
+  background: transparent;
+  font: 700 16px/1 "DM Sans", sans-serif;
+}

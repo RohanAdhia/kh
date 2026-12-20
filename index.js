@@ -87,7 +87,6 @@
     indexEl.textContent = `COLOUR No. ${String(count).padStart(3, '0')}`;
     keyEl.textContent = keyLabel.length > 5 ? keyLabel.slice(0, 5).toUpperCase() : keyLabel.toUpperCase();
     copyText.textContent = 'Copy HEX';
-    copyIcon.textContent = '▢';
     copyButton.classList.remove('copied');
     hint.textContent = 'keep going — there are endless shades';
     stage.classList.remove('pop');
@@ -119,8 +118,7 @@
         input.remove();
       }
       copyText.textContent = 'Copied!';
-      copyIcon.textContent = '✓';
-      copyButton.classList.add('copied');
+        copyButton.classList.add('copied');
       showToast(`${currentHex} copied to clipboard`);
     } catch (error) {
       showToast('Could not copy — please select the HEX code.');
