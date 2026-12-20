@@ -1,26 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Key Hue</title>
-    <link rel="icon" href="assets/favicon.png" type="image/png">
-    <link rel="shortcut icon" href="assets/favicon.png" type="image/png">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="Key Hue — discover a new colour with every key press or tap. Copy the HEX code and bring it into your next design.">
+  <title>Key Hue — Find your next favourite colour</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container2">
-        <p class="style"> • Key Hue • </p>
-    </div>
-    <div class="container1">
-        <p id="label" class="style"> • Press any letter to see the magic of colors! • </p>
-        <div class="container3">
-            <button class="style hide" id="btn" onclick="location.reload();" style="font-size: 20px;" title="Refresh">↻</button>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Key Hue home"><span class="brand-mark">K</span><span>Key Hue<span class="brand-period">.</span></span></a>
+      <span class="top-note">A little colour inspiration, on demand.</span>
+      <a class="about-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="experience" aria-live="polite">
+      <div class="eyebrow"><span class="live-dot"></span> THE COLOUR PLAYGROUND</div>
+      <h1>Press a key.<br><span>Meet a colour.</span></h1>
+      <p class="intro">A tiny spark of inspiration for your next big idea.</p>
+
+      <section class="colour-card" id="colourCard" aria-label="Current colour">
+        <div class="colour-stage" id="colourStage">
+          <div class="stage-top"><span id="colour-index">COLOUR No. 001</span><span class="stage-spark">✳</span></div>
+          <div class="stage-bottom">
+            <div>
+              <p class="colour-kicker">YOUR NEW DISCOVERY</p>
+              <h2 id="colour-name">A fresh start</h2>
+            </div>
+            <span class="key-indicator" id="key-indicator">—</span>
+          </div>
         </div>
+        <div class="colour-details">
+          <div class="hex-block">
+            <span class="detail-label">HEX CODE</span>
+            <strong id="hex-value">#E9E4DC</strong>
+          </div>
+          <button class="copy-button" id="copyButton" type="button"><span id="copyIcon">▢</span><span id="copyText">Copy HEX</span></button>
+        </div>
+      </section>
+
+      <div class="action-row">
+        <button class="discover-button" id="discoverButton" type="button"><span class="button-key">↵</span> Discover a colour <span class="button-arrow">→</span></button>
+        <span class="hint" id="hint">or press any key on your keyboard</span>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Made for the love of colour <span class="heart">♥</span> by Rohan Adhia</span>
+      <span class="footer-right">ONE KEY. INFINITE POSSIBILITIES.</span>
+    </footer>
+  </main>
+  <section class="how" id="how-it-works">
+    <div class="how-heading"><span class="eyebrow">NO RULES. JUST COLOUR.</span><h2>Let curiosity<br>take the lead.</h2></div>
+    <div class="how-content">
+      <p class="how-intro">Tap the button or press any key to discover a fresh colour. Found one you love? Copy its HEX code and bring it into your favourite design tool.</p>
+      <div class="how-facts">
+        <article class="fact-card">
+          <span class="fact-number">01 / THE POSSIBILITIES</span>
+          <h3>16.7 million shades.<br>One little key.</h3>
+          <p>Key Hue works with the full 24-bit RGB colour space, which contains 16,777,216 possible HEX colours. Every discovery is a new roll of the colour dice.</p>
+        </article>
+        <article class="fact-card">
+          <span class="fact-number">02 / WHERE COLOURS COME FROM</span>
+          <h3>Randomly found.<br>Ready to use.</h3>
+          <p>Random HEX colours are requested from <a href="https://dumbapis.com/docs/color/" target="_blank" rel="noopener noreferrer">DumbAPIs</a>. If that service is unavailable, Key Hue creates a random colour locally instead.</p>
+        </article>
+        <article class="fact-card">
+          <span class="fact-number">03 / A NAME FOR THE SHADE</span>
+          <h3>More than a<br>hexadecimal.</h3>
+          <p><a href="https://www.thecolorapi.com/docs" target="_blank" rel="noopener noreferrer">The Color API</a> looks up a descriptive name for each HEX colour. If the lookup is unavailable, the colour still works — it simply gets a “A new discovery” label.</p>
+        </article>
+      </div>
+      <p class="how-footnote">The 24-bit RGB space describes the range of possible colours, not a promise that every shade will appear or that each is equally likely.</p>
     </div>
-    <div>
-        <p class="footer"> • Made with ❤️ by Rohan Adhia • </p>
-    </div>
-    <script src="index.js"></script>
+  </section>
+  <script src="index.js"></script>
 </body>
 </html>
